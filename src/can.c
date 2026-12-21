@@ -76,6 +76,8 @@ THD_FUNCTION (can1TxThread, arg)
 		timeCurrent = chVTGetSystemTimeX ();    
 
         // Transmit E-Meter Messages
+        transmitMeasurementMessage(&CAND1, CAN_TX_THREAD_PERIOD);
+        transmitStatusMessage(&CAND1, CAN_TX_THREAD_PERIOD);
 	}
 }
 

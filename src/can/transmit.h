@@ -15,4 +15,21 @@
 
 // Functions ------------------------------------------------------------------------------------------------------------------
 
+/**
+ * @brief Transmits the "E-Meter" measurement message, measurments are defined by user in the EEPROM. 
+ * @param driver The CAN driver to use.
+ * @param timeout The interval to timeout after.
+ * @return The result of the CAN operation.
+ */
+msg_t transmitMeasurementMessage (CANDriver* driver, sysinterval_t timeout);
+
+/**
+ * @brief Transmits the "E-Meter" status message, given its current state.
+ * @param driver The CAN driver to use.
+ * @param timeout The interval to timeout after.
+ * @return The result of the CAN operation.
+ */
+msg_t transmitStatusMessage (CANDriver* driver, sysinterval_t timeout);
+
+
 #endif // TRANSMIT_H
