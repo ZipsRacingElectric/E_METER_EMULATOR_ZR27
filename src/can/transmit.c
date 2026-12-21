@@ -41,8 +41,8 @@ msg_t transmitStatusMessage(CANDriver *driver, sysinterval_t timeout)
     };
     frame.data8[0] = (physicalEepromMap->violation       ? 0x01 : 0) |
                      (physicalEepromMap->logging         ? 0x02 : 0) |
-                     (physicalEepromMap->faultActive     ? 0x03 : 0) |
-                     (physicalEepromMap->faultPrevActive ? 0x04 : 0);
+                     (physicalEepromMap->faultActive     ? 0x04 : 0) |
+                     (physicalEepromMap->faultPrevActive ? 0x08 : 0);
 
     memcpy (&frame.data8[1], &physicalEepromMap->energy, sizeof(float));
 

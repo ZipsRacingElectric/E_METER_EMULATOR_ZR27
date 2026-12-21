@@ -11,6 +11,11 @@
 mc24lc32_t physicalEeprom;
 virtualEeprom_t virtualEeprom;
 
+float temperatureMax;
+float temperatureMin;
+float temperatureAvg;
+uint32_t temperatureMessageCount;
+
 // Private
 eeprom_t		readonlyWriteonlyEeprom;
 

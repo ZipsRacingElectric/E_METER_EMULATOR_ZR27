@@ -14,16 +14,6 @@
 // C Standard Library
 #include <string.h>
 
-// Global Nodes ---------------------------------------------------------------------------------------------------------------
-
-emeter_t emeter;
-
-#define CAN1_NODE_COUNT (sizeof (can1Nodes) / sizeof (canNode_t*))
-canNode_t* can1Nodes [] =
-{
-	(canNode_t*) &emeter
-};
-
 // Configurations -------------------------------------------------------------------------------------------------------------
 
 static const canThreadConfig_t CAN1_CONFIG =
@@ -31,8 +21,8 @@ static const canThreadConfig_t CAN1_CONFIG =
 	.name			= "can1_rx",
 	.driver			= &CAND1,
 	.period			= TIME_MS2I (10),
-	.nodes			= can1Nodes,
-	.nodeCount		= CAN1_NODE_COUNT,
+	.nodes			= NULL,
+	.nodeCount		= 0,
 	.rxHandler		= receiveMessage,
 	.bridgeDriver	= NULL
 };
@@ -49,12 +39,6 @@ static const CANConfig CAN_DRIVER_CONFIG =
            CAN_BTR_TS2 (1) |    // 2 TQ for time segment 2
            CAN_BTR_TS1 (10) |   // 11 TQ for time segment 1
            CAN_BTR_BRP (5)      // Baudrate divisor of 6 (500 kbps)
-};
-
-static const emeterConfig_t EMETER_CONFIG =
-{
-    .driver = &CAND1,
-    .timeoutPeriod  = TIME_MS2I (300)
 };
 
 // Thread --------------------------------------------------------------------------------------------------------------------
@@ -90,14 +74,11 @@ bool canInterfaceInit (tprio_t priority)
 		return false;
 	palClearLine (LINE_CAN1_STBY);
 
-    // Initialize CAN Nodes
-
-    emeterInit(&emeter, &EMETER_CONFIG);
-
     // Create the CAN 1 RX thread
 	canThreadStart (can1RxThreadWa, sizeof (can1RxThreadWa), priority, &CAN1_CONFIG);
 
     // Create the CAN 1 TX thread
 	chThdCreateStatic (&can1TxThreadWa, sizeof (can1TxThreadWa), LOWPRIO, can1TxThread, NULL);
 
+    return true;
 }

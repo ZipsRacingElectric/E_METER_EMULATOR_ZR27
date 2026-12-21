@@ -24,6 +24,11 @@ static eepromMap_t* const physicalEepromMap = (eepromMap_t*) physicalEeprom.cach
 /// @brief The "E-meter's" virtual memory map. This aggregates all externally accessible memory into a single map for CAN-bus access.
 extern virtualEeprom_t virtualEeprom;
 
+extern float temperatureMax;
+extern float temperatureMin;
+extern float temperatureAvg;
+extern uint32_t temperatureMessageCount;
+
 // Functions ------------------------------------------------------------------------------------------------------------------
 
 /**
