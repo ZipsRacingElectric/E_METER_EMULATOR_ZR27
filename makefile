@@ -1,5 +1,5 @@
 # Project name
-PROJECT = stub
+PROJECT = EMETER_EMULATOR_ZR27
 
 # Imported files
 CHIBIOS  := $(CHIBIOS_SOURCE_PATH)
